@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fangran Xu — Commercial Sourcing Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            background: #f5faf7;
+            line-height: 1.6;
+        }
+
+        /* ── Navigation ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #1a472a;
+            padding: 0 2rem;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+
+        nav .logo {
+            color: #d8f3dc;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: -0.02em;
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        nav .nav-links a {
+            color: #b7e4c7;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #d8f3dc;
+            transition: transform 0.3s;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            margin-top: 60px;
+            background: linear-gradient(135deg, #1a472a 0%, #2d6a4f 100%);
+            color: #fff;
+            padding: 6rem 2rem 5rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: #b7e4c7;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .hero .tagline {
+            font-size: 1rem;
+            color: #95d5b2;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ── Section shared ── */
+        section {
+            padding: 5rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            color: #1a472a;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #2d6a4f;
+            border-radius: 2px;
+        }
+
+        /* ── About ── */
+        .about p {
+            font-size: 1.05rem;
+            color: #333;
+            max-width: 720px;
+            line-height: 1.8;
+        }
+
+        /* ── Experience ── */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #b7e4c7;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 6px;
+            width: 13px;
+            height: 13px;
+            background: #2d6a4f;
+            border: 3px solid #d8f3dc;
+            border-radius: 50%;
+            transform: translateX(-5px);
+        }
+
+        .timeline-item h3 {
+            font-size: 1.15rem;
+            color: #1a472a;
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-item .company {
+            font-weight: 600;
+            color: #2d6a4f;
+        }
+
+        .timeline-item .period {
+            font-size: 0.85rem;
+            color: #777;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        .interview-callout {
+            margin-top: 1rem;
+            background: #d8f3dc;
+            border-left: 4px solid #2d6a4f;
+            border-radius: 0 8px 8px 0;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .interview-callout h4 {
+            font-size: 0.95rem;
+            color: #1a472a;
+            margin-bottom: 0.75rem;
+        }
+
+        .interview-callout h4 a {
+            color: #2d6a4f;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .interview-callout h4 a:hover {
+            color: #1a472a;
+        }
+
+        .interview-callout blockquote {
+            font-size: 0.9rem;
+            color: #333;
+            font-style: italic;
+            margin: 0 0 0.75rem 0;
+            padding: 0;
+            border: none;
+            line-height: 1.7;
+        }
+
+        .interview-callout blockquote:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ── Skills ── */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-tag {
+            background: #d8f3dc;
+            color: #1a472a;
+            padding: 0.5rem 1.1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid #b7e4c7;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .skill-tag:hover {
+            background: #b7e4c7;
+            transform: translateY(-2px);
+        }
+
+        /* ── Education ── */
+        .education-item {
+            margin-bottom: 2rem;
+        }
+
+        .education-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .education-item h3 {
+            font-size: 1.15rem;
+            color: #1a472a;
+            margin-bottom: 0.2rem;
+        }
+
+        .education-item .degree {
+            font-size: 0.95rem;
+            color: #2d6a4f;
+            font-weight: 500;
+        }
+
+        .education-item .activities {
+            font-size: 0.9rem;
+            color: #555;
+            margin-top: 0.4rem;
+            font-style: italic;
+        }
+
+        /* ── Certifications ── */
+        .cert-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .cert-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .cert-item h3 {
+            font-size: 1.05rem;
+            color: #1a472a;
+            margin-bottom: 0.15rem;
+        }
+
+        .cert-item .issuer {
+            font-size: 0.95rem;
+            color: #2d6a4f;
+            font-weight: 500;
+        }
+
+        .cert-item .cert-meta {
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 0.2rem;
+        }
+
+        /* ── Tennis Game ── */
+        .game-section {
+            background: #1a472a;
+            padding: 4rem 2rem;
+            max-width: 100%;
+            text-align: center;
+        }
+
+        .game-section h2 {
+            color: #d8f3dc;
+            display: inline-block;
+        }
+
+        .game-section h2::after {
+            background: #95d5b2;
+        }
+
+        .game-section p {
+            color: #b7e4c7;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .game-wrapper {
+            display: inline-block;
+            position: relative;
+        }
+
+        #tennis-canvas {
+            background: #14532d;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+            cursor: none;
+            max-width: 100%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .game-score {
+            color: #d8f3dc;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .game-btn {
+            margin-top: 1rem;
+            background: #2d6a4f;
+            color: #fff;
+            border: none;
+            padding: 0.6rem 1.8rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .game-btn:hover {
+            background: #40916c;
+        }
+
+        /* ── Contact ── */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .contact-info a {
+            color: #2d6a4f;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .contact-info a:hover {
+            color: #1a472a;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 0.75rem 1rem;
+            border: 1px solid #b7e4c7;
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #2d6a4f;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-form button {
+            background: #2d6a4f;
+            color: #fff;
+            border: none;
+            padding: 0.75rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .contact-form button:hover {
+            background: #1a472a;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #1a472a;
+            color: #95d5b2;
+            font-size: 0.85rem;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: flex;
+            }
+
+            nav .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: #1a472a;
+                flex-direction: column;
+                padding: 1rem 2rem;
+                gap: 1rem;
+                border-top: 1px solid #2d6a4f;
+            }
+
+            nav .nav-links.open {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 3rem 1.25rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <span class="logo">Fangran Xu</span>
+    <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#game">Tennis Game</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+    <h1>Fangran Xu</h1>
+    <p class="subtitle">Commercial Sourcing Manager at Meta</p>
+    <p class="tagline">Driving strategic sourcing excellence through data-driven decision-making, supplier partnerships, and cross-functional collaboration.</p>
+</header>
+
+<!-- About -->
+<section class="about" id="about">
+    <h2>About</h2>
+    <p>I am a Commercial Sourcing professional at Meta since 2017, currently leading sourcing for custom silicon and network silicon within Meta's Infrastructure. Prior to this role, I managed ODM sourcing for compute and storage. Before joining Meta, I spent nearly 6 years at SanDisk, where I drove new product introduction for enterprise SSDs and managed supply chain planning. With a career spanning sourcing, product operations, and supply chain across the semiconductor and hardware industries, I bring deep expertise in supplier strategy, NPI execution, and end-to-end procurement at scale.</p>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+    <h2>Experience</h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <h3>Commercial Sourcing &mdash; ASICs and Custom Silicon</h3>
+            <span class="company">Meta &middot; Menlo Park, CA</span>
+            <p class="period">Dec 2019 &mdash; Present &middot; 6 yrs 3 mos</p>
+            <p>Sourcing manager on the infrastructure supply chain and engineering team, procuring critical components for the <strong>Meta Training and Inference Accelerator (MTIA)</strong> program — custom-built silicon chips that power recommendation systems across Meta technologies, generative AI products, and advanced AI research. Part of the MTIA journey since its inception.</p>
+            <div class="interview-callout">
+                <h4>Featured Interview &mdash; <a href="https://www.metacareers.com/blog/inside-mtia-insights-from-a-custom-silicon-sourcing-manager" target="_blank" rel="noopener">Meta Careers Blog</a></h4>
+                <blockquote>&ldquo;Meta doesn&rsquo;t have the same resource constraints that you often see at other companies &mdash; you&rsquo;re not restricted to just one answer or approach. Instead, we start with the problem statement, understand all the possibilities, identify the most optimal solution for our needs and figure out how to work through any constraints along the way.&rdquo;</blockquote>
+                <blockquote>&ldquo;Meta is distinct in that there&rsquo;s no wall between software use cases and hardware deployment &mdash; we&rsquo;re developing custom silicon to support our own AI workloads. This allows us to get very specific in how we design our ASICs, which drives greater efficiency.&rdquo;</blockquote>
+                <blockquote>&ldquo;I feel like a kid in a candy shop. If I can present a strong argument for why my solution will lead to a better end product, there&rsquo;s no limit to the amount of support that Meta will put behind me.&rdquo;</blockquote>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <h3>Sourcing Manager &mdash; Server and Storage</h3>
+            <span class="company">Meta &middot; Menlo Park, CA</span>
+            <p class="period">Jan 2017 &mdash; Dec 2019 &middot; 3 yrs</p>
+            <p>Managed sourcing for infrastructure compute and storage categories, driving supplier strategy and cost optimization for Meta's server and storage hardware.</p>
+        </div>
+        <div class="timeline-item">
+            <h3>Product Operations Manager &mdash; New Product Introduction</h3>
+            <span class="company">SanDisk &middot; Milpitas, CA</span>
+            <p class="period">Jan 2014 &mdash; Dec 2017 &middot; 4 yrs</p>
+            <p>Drove execution of operational activities for Enterprise SSD and Emerging Memory Storage products from concept to launch. Led proto/qualification builds, customer sample delivery, BOM and PLC management, factory capacity analysis, and supply strategy to ensure production readiness through high volume manufacturing.</p>
+        </div>
+        <div class="timeline-item">
+            <h3>Backend Planner &mdash; Supply Chain Planning</h3>
+            <span class="company">SanDisk &middot; Milpitas, CA</span>
+            <p class="period">Jun 2012 &mdash; Jan 2014 &middot; 1 yr 8 mos</p>
+            <p>Managed embedded products supply planning and production planning to meet margin performance targets. Validated BOM accuracy, monitored capacity modeling, and supported NPI and technology transitions with rolling quarterly forecasts and weekly factory planning.</p>
+        </div>
+        <div class="timeline-item">
+            <h3>Product Engineer</h3>
+            <span class="company">Iscar</span>
+            <p class="period">Jun 2007 &mdash; Dec 2009 &middot; 2 yrs 7 mos</p>
+            <p>Customized workflows and navigated production processes for custom-made products, collaborating with multinational branch companies to support offshore and outsourcing manufacturing for key accounts. Served as training specialist, delivering product lifecycle management training to 80 technical sales staff across the China region.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+        <span class="skill-tag">Strategic Sourcing</span>
+        <span class="skill-tag">Contract &amp; Pricing Negotiation</span>
+        <span class="skill-tag">Supplier Relationship Management</span>
+        <span class="skill-tag">Risk Mitigation</span>
+        <span class="skill-tag">Data-Driven Decision Making</span>
+        <span class="skill-tag">Cost Optimization</span>
+    </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+    <h2>Education</h2>
+    <div class="education-item">
+        <h3>Purdue University</h3>
+        <p class="degree">Master of Science, Operations Research, Industrial Engineering</p>
+    </div>
+    <div class="education-item">
+        <h3>Tsinghua University</h3>
+        <p class="degree">Bachelor, Mechanical Engineering</p>
+        <p class="activities">Tsinghua University Symphony Orchestra &mdash; Principal Cellist</p>
+    </div>
+</section>
+
+<!-- Certifications -->
+<section id="certifications">
+    <h2>Certifications</h2>
+    <div class="cert-item">
+        <h3>Professional Certificate in Applied Corporate Finance Program</h3>
+        <p class="issuer">University of Cambridge</p>
+        <p class="cert-meta">Issued Jun 2023</p>
+    </div>
+    <div class="cert-item">
+        <h3>Certificate in Intellectual Property Law and Policy</h3>
+        <p class="issuer">University of Pennsylvania Carey Law School</p>
+        <p class="cert-meta">Issued Dec 2019</p>
+    </div>
+    <div class="cert-item">
+        <h3>Certificate in Supply Chain Management</h3>
+        <p class="issuer">Arizona State University</p>
+        <p class="cert-meta">Issued Jun 2018</p>
+    </div>
+</section>
+
+<!-- Tennis Game -->
+<section class="game-section" id="game">
+    <h2>Tennis Break</h2>
+    <p>Take a quick break and play a round of tennis! Move your paddle with your mouse or finger.</p>
+    <div class="game-wrapper">
+        <canvas id="tennis-canvas" width="600" height="400"></canvas>
+        <div class="game-score" id="score-display">You: 0 &nbsp;|&nbsp; CPU: 0</div>
+        <button class="game-btn" id="reset-btn">Reset Game</button>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-grid" style="grid-template-columns:1fr;">
+        <div class="contact-info">
+            <a href="https://www.linkedin.com/in/fangranxu" target="_blank" rel="noopener">&#128279; LinkedIn Profile</a>
+            <p style="color:#666; font-size:0.9rem; margin-top:0.5rem;">Feel free to reach out — I'd love to connect.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    &copy; 2026 Fangran Xu. All rights reserved.
+</footer>
+
+<script>
+// ── Tennis Game ──
+(function () {
+    const canvas = document.getElementById('tennis-canvas');
+    const ctx = canvas.getContext('2d');
+    const scoreDisplay = document.getElementById('score-display');
+    const resetBtn = document.getElementById('reset-btn');
+
+    // Responsive canvas sizing
+    function resizeCanvas() {
+        const maxW = Math.min(600, window.innerWidth - 32);
+        const ratio = 400 / 600;
+        canvas.style.width = maxW + 'px';
+        canvas.style.height = (maxW * ratio) + 'px';
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const W = canvas.width;
+    const H = canvas.height;
+
+    const PADDLE_W = 10;
+    const PADDLE_H = 70;
+    const BALL_R = 7;
+
+    let player = { x: 15, y: H / 2 - PADDLE_H / 2, w: PADDLE_W, h: PADDLE_H, score: 0 };
+    let cpu = { x: W - 25, y: H / 2 - PADDLE_H / 2, w: PADDLE_W, h: PADDLE_H, score: 0 };
+    let ball = { x: W / 2, y: H / 2, vx: 4, vy: 3 };
+    let running = true;
+
+    function resetBall(dir) {
+        ball.x = W / 2;
+        ball.y = H / 2;
+        const speed = 4;
+        const angle = (Math.random() * Math.PI / 3) - Math.PI / 6;
+        ball.vx = dir * speed * Math.cos(angle);
+        ball.vy = speed * Math.sin(angle);
+    }
+
+    function updateScore() {
+        scoreDisplay.textContent = 'You: ' + player.score + '  |  CPU: ' + cpu.score;
+    }
+
+    // Mouse / touch input
+    function getCanvasY(clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return ((clientY - rect.top) / rect.height) * H;
+    }
+
+    canvas.addEventListener('mousemove', function (e) {
+        player.y = getCanvasY(e.clientY) - PADDLE_H / 2;
+    });
+
+    canvas.addEventListener('touchmove', function (e) {
+        e.preventDefault();
+        player.y = getCanvasY(e.touches[0].clientY) - PADDLE_H / 2;
+    }, { passive: false });
+
+    // Clamp helper
+    function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+    }
+
+    // Draw
+    function draw() {
+        // Court background
+        ctx.fillStyle = '#14532d';
+        ctx.fillRect(0, 0, W, H);
+
+        // Court lines
+        ctx.strokeStyle = '#2d6a4f';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath();
+        ctx.moveTo(W / 2, 0);
+        ctx.lineTo(W / 2, H);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Net
+        ctx.strokeStyle = '#95d5b2';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(W / 2, 0);
+        ctx.lineTo(W / 2, H);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Paddles
+        ctx.fillStyle = '#d8f3dc';
+        ctx.fillRect(player.x, player.y, player.w, player.h);
+        ctx.fillRect(cpu.x, cpu.y, cpu.w, cpu.h);
+
+        // Ball
+        ctx.fillStyle = '#b7e4c7';
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, BALL_R, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    // Update
+    function update() {
+        // Ball movement
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+
+        // Top / bottom walls
+        if (ball.y - BALL_R <= 0 || ball.y + BALL_R >= H) {
+            ball.vy *= -1;
+            ball.y = clamp(ball.y, BALL_R, H - BALL_R);
+        }
+
+        // Player paddle collision
+        if (
+            ball.vx < 0 &&
+            ball.x - BALL_R <= player.x + player.w &&
+            ball.x + BALL_R >= player.x &&
+            ball.y >= player.y &&
+            ball.y <= player.y + player.h
+        ) {
+            ball.vx = Math.abs(ball.vx) * 1.05;
+            let hitPos = (ball.y - (player.y + PADDLE_H / 2)) / (PADDLE_H / 2);
+            ball.vy = hitPos * 5;
+            ball.x = player.x + player.w + BALL_R;
+        }
+
+        // CPU paddle collision
+        if (
+            ball.vx > 0 &&
+            ball.x + BALL_R >= cpu.x &&
+            ball.x - BALL_R <= cpu.x + cpu.w &&
+            ball.y >= cpu.y &&
+            ball.y <= cpu.y + cpu.h
+        ) {
+            ball.vx = -Math.abs(ball.vx) * 1.05;
+            let hitPos = (ball.y - (cpu.y + PADDLE_H / 2)) / (PADDLE_H / 2);
+            ball.vy = hitPos * 5;
+            ball.x = cpu.x - BALL_R;
+        }
+
+        // Scoring
+        if (ball.x < 0) {
+            cpu.score++;
+            updateScore();
+            resetBall(1);
+        }
+        if (ball.x > W) {
+            player.score++;
+            updateScore();
+            resetBall(-1);
+        }
+
+        // CPU AI
+        let cpuTarget = ball.y - PADDLE_H / 2;
+        let cpuSpeed = 3;
+        if (cpu.y < cpuTarget - cpuSpeed) cpu.y += cpuSpeed;
+        else if (cpu.y > cpuTarget + cpuSpeed) cpu.y -= cpuSpeed;
+
+        // Clamp paddles
+        player.y = clamp(player.y, 0, H - PADDLE_H);
+        cpu.y = clamp(cpu.y, 0, H - PADDLE_H);
+
+        // Cap ball speed
+        let speed = Math.sqrt(ball.vx * ball.vx + ball.vy * ball.vy);
+        if (speed > 10) {
+            ball.vx = (ball.vx / speed) * 10;
+            ball.vy = (ball.vy / speed) * 10;
+        }
+    }
+
+    function gameLoop() {
+        if (!running) return;
+        update();
+        draw();
+        requestAnimationFrame(gameLoop);
+    }
+
+    resetBtn.addEventListener('click', function () {
+        player.score = 0;
+        cpu.score = 0;
+        player.y = H / 2 - PADDLE_H / 2;
+        cpu.y = H / 2 - PADDLE_H / 2;
+        updateScore();
+        resetBall(1);
+    });
+
+    // Start
+    resetBall(1);
+    gameLoop();
+})();
+
+// Close mobile nav on link click
+document.querySelectorAll('.nav-links a').forEach(function (a) {
+    a.addEventListener('click', function () {
+        document.querySelector('.nav-links').classList.remove('open');
+    });
+});
+</script>
+
+</body>
+</html>
